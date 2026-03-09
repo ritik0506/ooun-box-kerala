@@ -1,0 +1,196 @@
+.kerala-cuisine {
+  padding: var(--section-padding);
+  position: relative;
+  overflow: hidden;
+}
+
+.kerala-cuisine__bg-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.kerala-cuisine__bg-glow--1 {
+  top: 5%;
+  left: -10%;
+  background: var(--color-primary);
+}
+
+.kerala-cuisine__bg-glow--2 {
+  bottom: 10%;
+  right: -8%;
+  background: var(--color-accent);
+}
+
+.kerala-cuisine__header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Horizontal scroll gallery */
+.kerala-cuisine__gallery {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 24px;
+  margin-bottom: 50px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,118,72,0.3) transparent;
+}
+
+.kerala-cuisine__gallery::-webkit-scrollbar { height: 6px; }
+.kerala-cuisine__gallery::-webkit-scrollbar-thumb { background: rgba(255,118,72,0.3); border-radius: 3px; }
+
+.kerala-cuisine__card {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.3s ease;
+}
+
+.kerala-cuisine__card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255,118,72,0.4);
+}
+
+.kerala-cuisine__card-visual {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  position: relative;
+}
+
+.kerala-cuisine__card-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, var(--color-ink-dark, #0b0f14));
+}
+
+.kerala-cuisine__card-body {
+  padding: 20px;
+}
+
+.kerala-cuisine__card-name {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.kerala-cuisine__card-desc {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Story blocks */
+.kerala-cuisine__story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.kerala-cuisine__story--reverse { direction: rtl; }
+.kerala-cuisine__story--reverse > * { direction: ltr; }
+
+.kerala-cuisine__story-content {}
+
+.kerala-cuisine__story-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+  background: rgba(255,118,72,0.12);
+  border: 1px solid rgba(255,118,72,0.2);
+  color: var(--color-primary);
+}
+
+.kerala-cuisine__story-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.kerala-cuisine__story-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-dim);
+}
+
+.kerala-cuisine__story-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8rem;
+  height: 300px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+/* Stats strip */
+.kerala-cuisine__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.kerala-cuisine__stat {
+  text-align: center;
+  padding: 24px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.kerala-cuisine__stat-value {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.kerala-cuisine__stat-label {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .kerala-cuisine__story { grid-template-columns: 1fr; gap: 24px; }
+  .kerala-cuisine__story--reverse { direction: ltr; }
+  .kerala-cuisine__stats { grid-template-columns: 1fr 1fr; }
+  .kerala-cuisine__card { flex: 0 0 240px; }
+  .kerala-cuisine__story-visual { height: 200px; font-size: 5rem; }
+}

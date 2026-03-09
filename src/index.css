@@ -1,0 +1,179 @@
+/* ============================================
+   GLOBAL STYLES - Ooun Box Kerala (v2)
+   ============================================ */
+
+:root {
+  --color-primary: #ff7648;
+  --color-primary-strong: #ff5b2e;
+  --color-primary-dark: #ff5b2e;
+  --color-accent: #6fe3c9;
+  --color-ink: #0b0f14;
+  --color-surface: #0f141d;
+  --color-panel: #141b26;
+  --color-panel-soft: #182231;
+  --color-bg: #0b0f14;
+  --color-bg-light: #0f141d;
+  --color-bg-card: #141b26;
+  --color-bg-card-hover: #182231;
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-text: #f7f9fb;
+  --color-text-dim: #b7c1cf;
+  --color-text-secondary: #b7c1cf;
+  --color-text-muted: #7f8a99;
+
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #60a5fa;
+
+  --font-heading: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+
+  --section-padding: 128px 0;
+  --container-max: 1200px;
+  --container-padding: 0 28px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  --shadow-soft: 0 12px 50px rgba(0, 0, 0, 0.25);
+  --shadow-strong: 0 20px 80px rgba(0, 0, 0, 0.35);
+
+  --transition-fast: 0.18s ease;
+  --transition-medium: 0.35s ease;
+  --transition-slow: 0.7s ease;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: radial-gradient(circle at 20% 20%, rgba(255, 118, 72, 0.08), transparent 25%),
+    radial-gradient(circle at 80% 0%, rgba(111, 227, 201, 0.08), transparent 26%),
+    radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.03), transparent 35%),
+    var(--color-ink);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; outline: none; background: none; font-family: inherit; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.15; }
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 118, 72, 0.12);
+  border: 1px solid rgba(255, 118, 72, 0.25);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.section-label::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: 999px;
+}
+
+.section-title {
+  font-size: clamp(2.7rem, 6vw, 4.2rem);
+  font-weight: 700;
+  margin: 18px 0 14px;
+  background: linear-gradient(135deg, #fff, #c8d3e1 60%, #8fa0b5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-subtitle {
+  font-size: 1.08rem;
+  color: var(--color-text-dim);
+  max-width: 680px;
+  line-height: 1.9;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(16px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-strong));
+  color: #0c0c0c;
+  box-shadow: 0 16px 40px rgba(255, 118, 72, 0.35);
+}
+
+.btn--primary:hover { transform: translateY(-3px); box-shadow: 0 20px 50px rgba(255, 118, 72, 0.45); }
+
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn--ghost:hover { border-color: rgba(255, 118, 72, 0.6); transform: translateY(-3px); }
+
+.gradient-text { background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--color-ink); }
+::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 12px; }
+::-webkit-scrollbar-thumb:hover { background: #2c3a4d; }
+
+::selection { background: rgba(255, 118, 72, 0.35); color: #fff; }
